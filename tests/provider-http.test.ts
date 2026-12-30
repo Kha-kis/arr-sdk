@@ -1,7 +1,7 @@
 import { createServer, type Server, type ServerResponse } from 'node:http'
 import { once } from 'node:events'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { BaseClient, NetworkError, RadarrClient, SonarrClient, SonarrV5Client } from '../src/index.js'
+import { BaseClient, LidarrClient, NetworkError, RadarrClient, ReadarrClient, SonarrClient, SonarrV5Client, UnauthorizedError } from '../src/index.js'
 import { readSearchReceipt, search } from '../src/protocol/index.js'
 
 interface Observed {
@@ -47,6 +47,22 @@ describe('provider HTTP boundaries', () => {
     server.close()
     server.closeAllConnections()
     await closed
+  })
+
+  it.each([
+    ['Lidarr', LidarrClient],
+    ['Readarr', ReadarrClient]
+  ] as const)('keeps both %s status methods on the configured API root', async (_, Client) => {
+    const { system } = new Client(config)
+    const status = { appName: 'test', version: '1.0.0' }
+    reply = (_entry, res) => send(res, 200, status)
+    await expect(system.getStatus()).resolves.toEqual(status)
+    await expect(system.get()).resolves.toEqual(status)
+    reply = (_entry, res) => send(res, 401, { message: 'Denied' })
+    await expect(system.get()).rejects.toBeInstanceOf(UnauthorizedError)
+    expect(events).toEqual(Array(3).fill({
+      method: 'GET', path: '/media/api/v1/system/status', body: '', key: config.apiKey
+    }))
   })
 
   it.each([

@@ -4,6 +4,11 @@ import type { SystemResource, Health, DiskSpace, Task, Backup, LogFile, Update, 
 export class SystemInfoResource {
   constructor(private client: ClientMethods) {}
 
+  /** Alias for getStatus(), as published in 0.7.1. */
+  async get(): Promise<SystemResource> {
+    return this.getStatus()
+  }
+
   async getStatus(): Promise<SystemResource> {
     return this.client.get('/api/v1/system/status')
   }
