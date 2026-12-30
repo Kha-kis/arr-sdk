@@ -1,0 +1,5 @@
+export { SonarrV5Client } from './client.js'
+export type { ClientConfig, PaginatedResponse } from '../../core/types.js'
+export type { components, paths } from './generated-types.js'
+export type { SonarrCommand } from './command.js'
+export type * from './types.js'

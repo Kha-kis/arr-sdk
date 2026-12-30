@@ -8131,6 +8131,7 @@ export type components = {
             totalRecords?: number;
         };
         HostConfigResource: {
+            allowedHosts?: string | null;
             analyticsEnabled?: boolean;
             apiKey?: string | null;
             applicationUrl?: string | null;
@@ -8171,6 +8172,7 @@ export type components = {
             /** Format: int32 */
             sslPort?: number;
             trustCgnatIpAddresses?: boolean;
+            trustedNetworks?: string | null;
             updateAutomatically?: boolean;
             updateMechanism?: components["schemas"]["UpdateMechanism"];
             updateScriptPath?: string | null;

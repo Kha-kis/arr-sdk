@@ -1,0 +1,45 @@
+name: SDK checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - name: Check source, public types, tests and build
+        run: npm run prepublishOnly
+      - name: Install the tarball outside the checkout and load all public entry points
+        run: |
+          consumer="$(mktemp -d)"
+          npm pack --ignore-scripts --pack-destination "$consumer"
+          cd "$consumer"
+          echo '{"private":true}' > package.json
+          npm install --offline --no-fund --no-audit --ignore-scripts ./arr-sdk-*.tgz
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { createRequire } from 'node:module'
+          const require = createRequire(import.meta.url)
+          const exports = require('./node_modules/arr-sdk/package.json').exports
+          for (const key of Object.keys(exports)) {
+            const name = key.replace(/^\./, 'arr-sdk')
+            const esm = await import(name)
+            const cjs = require(name)
+            assert.ok(Object.keys(esm).length, name)
+            assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort(), name)
+          }
+          JS

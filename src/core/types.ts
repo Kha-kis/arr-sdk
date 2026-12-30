@@ -2,6 +2,8 @@ export interface ClientConfig {
   baseUrl: string
   apiKey: string
   timeout?: number
+  /** Refuse redirects and prevent Fetch replay of writes. Always enabled on SonarrV5Client. */
+  strictTransport?: boolean
   headers?: Record<string, string>
   onRequest?: (config: RequestConfig) => void | Promise<void>
   onResponse?: (response: Response) => void | Promise<void>

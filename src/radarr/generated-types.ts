@@ -130,8 +130,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["AlternativeTitleResource"][];
-                        "text/json": components["schemas"]["AlternativeTitleResource"][];
-                        "text/plain": components["schemas"]["AlternativeTitleResource"][];
                     };
                 };
             };
@@ -169,9 +167,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["AlternativeTitleResource"];
-                        "text/json": components["schemas"]["AlternativeTitleResource"];
-                        "text/plain": components["schemas"]["AlternativeTitleResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -224,16 +227,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["AutoTaggingResource"];
-                        "text/json": components["schemas"]["AutoTaggingResource"];
-                        "text/plain": components["schemas"]["AutoTaggingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -268,9 +276,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["AutoTaggingResource"];
-                        "text/json": components["schemas"]["AutoTaggingResource"];
-                        "text/plain": components["schemas"]["AutoTaggingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -289,16 +302,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["AutoTaggingResource"];
-                        "text/json": components["schemas"]["AutoTaggingResource"];
-                        "text/plain": components["schemas"]["AutoTaggingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -349,7 +367,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["AutoTaggingSpecificationSchema"][];
+                    };
                 };
             };
         };
@@ -457,9 +477,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["BlocklistBulkResource"];
                     "application/json": components["schemas"]["BlocklistBulkResource"];
-                    "text/json": components["schemas"]["BlocklistBulkResource"];
                 };
             };
             responses: {
@@ -468,7 +486,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -502,8 +522,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["BlocklistResource"][];
-                        "text/json": components["schemas"]["BlocklistResource"][];
-                        "text/plain": components["schemas"]["BlocklistResource"][];
                     };
                 };
             };
@@ -603,7 +621,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["CollectionResource"][];
+                    };
                 };
             };
         };
@@ -639,9 +659,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CollectionResource"];
-                        "text/json": components["schemas"]["CollectionResource"];
-                        "text/plain": components["schemas"]["CollectionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -660,16 +685,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CollectionResource"];
-                        "text/json": components["schemas"]["CollectionResource"];
-                        "text/plain": components["schemas"]["CollectionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -703,8 +733,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CommandResource"][];
-                        "text/json": components["schemas"]["CommandResource"][];
-                        "text/plain": components["schemas"]["CommandResource"][];
                     };
                 };
             };
@@ -723,14 +751,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CommandResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -765,9 +800,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CommandResource"];
-                        "text/json": components["schemas"]["CommandResource"];
-                        "text/plain": components["schemas"]["CommandResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -858,9 +898,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DownloadClientConfigResource"];
-                        "text/json": components["schemas"]["DownloadClientConfigResource"];
-                        "text/plain": components["schemas"]["DownloadClientConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -879,16 +924,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["DownloadClientConfigResource"];
-                        "text/json": components["schemas"]["DownloadClientConfigResource"];
-                        "text/plain": components["schemas"]["DownloadClientConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -922,8 +972,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["HostConfigResource"];
-                        "text/json": components["schemas"]["HostConfigResource"];
-                        "text/plain": components["schemas"]["HostConfigResource"];
                     };
                 };
             };
@@ -961,9 +1009,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["HostConfigResource"];
-                        "text/json": components["schemas"]["HostConfigResource"];
-                        "text/plain": components["schemas"]["HostConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -978,22 +1031,25 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["HostConfigResource"];
                     "application/json": components["schemas"]["HostConfigResource"];
-                    "text/json": components["schemas"]["HostConfigResource"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["HostConfigResource"];
-                        "text/json": components["schemas"]["HostConfigResource"];
-                        "text/plain": components["schemas"]["HostConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1064,9 +1120,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListConfigResource"];
-                        "text/json": components["schemas"]["ImportListConfigResource"];
-                        "text/plain": components["schemas"]["ImportListConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1085,16 +1146,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListConfigResource"];
-                        "text/json": components["schemas"]["ImportListConfigResource"];
-                        "text/plain": components["schemas"]["ImportListConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1165,9 +1231,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerConfigResource"];
-                        "text/json": components["schemas"]["IndexerConfigResource"];
-                        "text/plain": components["schemas"]["IndexerConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1186,16 +1257,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerConfigResource"];
-                        "text/json": components["schemas"]["IndexerConfigResource"];
-                        "text/plain": components["schemas"]["IndexerConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1266,9 +1342,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MediaManagementConfigResource"];
-                        "text/json": components["schemas"]["MediaManagementConfigResource"];
-                        "text/plain": components["schemas"]["MediaManagementConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1287,16 +1368,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MediaManagementConfigResource"];
-                        "text/json": components["schemas"]["MediaManagementConfigResource"];
-                        "text/plain": components["schemas"]["MediaManagementConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1367,9 +1453,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MetadataConfigResource"];
-                        "text/json": components["schemas"]["MetadataConfigResource"];
-                        "text/plain": components["schemas"]["MetadataConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1388,16 +1479,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MetadataConfigResource"];
-                        "text/json": components["schemas"]["MetadataConfigResource"];
-                        "text/plain": components["schemas"]["MetadataConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1431,8 +1527,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["NamingConfigResource"];
-                        "text/json": components["schemas"]["NamingConfigResource"];
-                        "text/plain": components["schemas"]["NamingConfigResource"];
                     };
                 };
             };
@@ -1470,9 +1564,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["NamingConfigResource"];
-                        "text/json": components["schemas"]["NamingConfigResource"];
-                        "text/plain": components["schemas"]["NamingConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1487,22 +1586,25 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["NamingConfigResource"];
                     "application/json": components["schemas"]["NamingConfigResource"];
-                    "text/json": components["schemas"]["NamingConfigResource"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["NamingConfigResource"];
-                        "text/json": components["schemas"]["NamingConfigResource"];
-                        "text/plain": components["schemas"]["NamingConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1542,7 +1644,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["NamingExampleResource"];
+                    };
                 };
             };
         };
@@ -1614,9 +1718,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["UiConfigResource"];
-                        "text/json": components["schemas"]["UiConfigResource"];
-                        "text/plain": components["schemas"]["UiConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1635,16 +1744,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["UiConfigResource"];
-                        "text/json": components["schemas"]["UiConfigResource"];
-                        "text/plain": components["schemas"]["UiConfigResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1679,7 +1793,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["CreditResource"][];
+                    };
                 };
             };
         };
@@ -1716,9 +1832,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CreditResource"];
-                        "text/json": components["schemas"]["CreditResource"];
-                        "text/plain": components["schemas"]["CreditResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1753,8 +1874,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFilterResource"][];
-                        "text/json": components["schemas"]["CustomFilterResource"][];
-                        "text/plain": components["schemas"]["CustomFilterResource"][];
                     };
                 };
             };
@@ -1773,16 +1892,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFilterResource"];
-                        "text/json": components["schemas"]["CustomFilterResource"];
-                        "text/plain": components["schemas"]["CustomFilterResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1817,9 +1941,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFilterResource"];
-                        "text/json": components["schemas"]["CustomFilterResource"];
-                        "text/plain": components["schemas"]["CustomFilterResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1838,16 +1967,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFilterResource"];
-                        "text/json": components["schemas"]["CustomFilterResource"];
-                        "text/plain": components["schemas"]["CustomFilterResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1918,16 +2052,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFormatResource"];
-                        "text/json": components["schemas"]["CustomFormatResource"];
-                        "text/plain": components["schemas"]["CustomFormatResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1962,9 +2101,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFormatResource"];
-                        "text/json": components["schemas"]["CustomFormatResource"];
-                        "text/plain": components["schemas"]["CustomFormatResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -1983,16 +2127,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["CustomFormatResource"];
-                        "text/json": components["schemas"]["CustomFormatResource"];
-                        "text/plain": components["schemas"]["CustomFormatResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2049,8 +2198,15 @@ export type paths = {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["CustomFormatResource"];
+                        "application/json": components["schemas"]["CustomFormatResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2073,7 +2229,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -2103,7 +2261,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["CustomFormatSpecificationSchema"][];
+                    };
                 };
             };
         };
@@ -2138,8 +2298,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DelayProfileResource"][];
-                        "text/json": components["schemas"]["DelayProfileResource"][];
-                        "text/plain": components["schemas"]["DelayProfileResource"][];
                     };
                 };
             };
@@ -2158,16 +2316,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["DelayProfileResource"];
-                        "text/json": components["schemas"]["DelayProfileResource"];
-                        "text/plain": components["schemas"]["DelayProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2202,9 +2365,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DelayProfileResource"];
-                        "text/json": components["schemas"]["DelayProfileResource"];
-                        "text/plain": components["schemas"]["DelayProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2223,16 +2391,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["DelayProfileResource"];
-                        "text/json": components["schemas"]["DelayProfileResource"];
-                        "text/plain": components["schemas"]["DelayProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2290,8 +2463,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DelayProfileResource"][];
-                        "text/json": components["schemas"]["DelayProfileResource"][];
-                        "text/plain": components["schemas"]["DelayProfileResource"][];
                     };
                 };
             };
@@ -2326,8 +2497,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DiskSpaceResource"][];
-                        "text/json": components["schemas"]["DiskSpaceResource"][];
-                        "text/plain": components["schemas"]["DiskSpaceResource"][];
                     };
                 };
             };
@@ -2383,14 +2552,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["DownloadClientResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2425,9 +2601,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["DownloadClientResource"];
-                        "text/json": components["schemas"]["DownloadClientResource"];
-                        "text/plain": components["schemas"]["DownloadClientResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2448,14 +2629,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["DownloadClientResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2476,7 +2664,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -2509,8 +2699,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -2551,8 +2741,15 @@ export type paths = {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["DownloadClientResource"];
+                        "application/json": components["schemas"]["DownloadClientResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2575,7 +2772,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -2643,8 +2842,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description No Content */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -2681,7 +2880,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
                 };
             };
         };
@@ -2733,16 +2943,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/plain": components["schemas"]["ImportListExclusionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2777,9 +2992,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/plain": components["schemas"]["ImportListExclusionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2798,16 +3018,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/json": components["schemas"]["ImportListExclusionResource"];
-                        "text/plain": components["schemas"]["ImportListExclusionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -2855,9 +3080,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["ImportListExclusionResource"][];
                     "application/json": components["schemas"]["ImportListExclusionResource"][];
-                    "text/json": components["schemas"]["ImportListExclusionResource"][];
                 };
             };
             responses: {
@@ -2866,7 +3089,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ImportListExclusionResource"][];
+                    };
                 };
             };
         };
@@ -2879,9 +3104,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["ImportListExclusionBulkResource"];
                     "application/json": components["schemas"]["ImportListExclusionBulkResource"];
-                    "text/json": components["schemas"]["ImportListExclusionBulkResource"];
                 };
             };
             responses: {
@@ -2890,7 +3113,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -2964,8 +3189,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ExtraFileResource"][];
-                        "text/json": components["schemas"]["ExtraFileResource"][];
-                        "text/plain": components["schemas"]["ExtraFileResource"][];
                     };
                 };
             };
@@ -3003,7 +3226,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["FileSystemResult"];
+                    };
                 };
             };
         };
@@ -3038,7 +3263,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["FileSystemMediaFileResource"][];
+                    };
                 };
             };
         };
@@ -3073,7 +3300,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["FileSystemTypeResource"];
+                    };
                 };
             };
         };
@@ -3108,8 +3337,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["HealthResource"][];
-                        "text/json": components["schemas"]["HealthResource"][];
-                        "text/plain": components["schemas"]["HealthResource"][];
                     };
                 };
             };
@@ -3193,7 +3420,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -3324,14 +3553,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3366,9 +3602,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListResource"];
-                        "text/json": components["schemas"]["ImportListResource"];
-                        "text/plain": components["schemas"]["ImportListResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3389,14 +3630,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ImportListResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3417,7 +3665,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -3450,8 +3700,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -3492,8 +3742,15 @@ export type paths = {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["ImportListResource"];
+                        "application/json": components["schemas"]["ImportListResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3516,7 +3773,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -3550,7 +3809,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ImportListMoviesResource"][];
+                    };
                 };
             };
         };
@@ -3564,9 +3825,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["MovieResource"][];
                     "application/json": components["schemas"]["MovieResource"][];
-                    "text/json": components["schemas"]["MovieResource"][];
                 };
             };
             responses: {
@@ -3575,7 +3834,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["MovieResource"][];
+                    };
                 };
             };
         };
@@ -3644,8 +3905,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description No Content */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -3682,7 +3943,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
                 };
             };
         };
@@ -3735,14 +4007,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3777,9 +4056,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerResource"];
-                        "text/json": components["schemas"]["IndexerResource"];
-                        "text/plain": components["schemas"]["IndexerResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3800,14 +4084,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3828,7 +4119,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -3861,8 +4154,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -3903,8 +4196,15 @@ export type paths = {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["IndexerResource"];
+                        "application/json": components["schemas"]["IndexerResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -3927,7 +4227,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -3995,8 +4297,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description No Content */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4033,7 +4335,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
                 };
             };
         };
@@ -4066,8 +4379,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["IndexerFlagResource"][];
-                        "text/json": components["schemas"]["IndexerFlagResource"][];
-                        "text/plain": components["schemas"]["IndexerFlagResource"][];
                     };
                 };
             };
@@ -4103,8 +4414,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["LanguageResource"][];
-                        "text/json": components["schemas"]["LanguageResource"][];
-                        "text/plain": components["schemas"]["LanguageResource"][];
                     };
                 };
             };
@@ -4142,9 +4451,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["LanguageResource"];
-                        "text/json": components["schemas"]["LanguageResource"];
-                        "text/plain": components["schemas"]["LanguageResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4177,11 +4491,7 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content: {
-                        "application/json": string;
-                        "text/json": string;
-                        "text/plain": string;
-                    };
+                    content?: never;
                 };
             };
         };
@@ -4292,8 +4602,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["LogFileResource"][];
-                        "text/json": components["schemas"]["LogFileResource"][];
-                        "text/plain": components["schemas"]["LogFileResource"][];
                     };
                 };
             };
@@ -4326,6 +4634,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4364,8 +4681,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["LogFileResource"][];
-                        "text/json": components["schemas"]["LogFileResource"][];
-                        "text/plain": components["schemas"]["LogFileResource"][];
                     };
                 };
             };
@@ -4398,6 +4713,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4464,6 +4788,15 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
+                    content: {
+                        "application/json": components["schemas"]["ManualImportReprocessResource"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
                     content?: never;
                 };
             };
@@ -4493,8 +4826,8 @@ export type paths = {
             };
             requestBody?: never;
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4553,14 +4886,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MetadataResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4595,9 +4935,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MetadataResource"];
-                        "text/json": components["schemas"]["MetadataResource"];
-                        "text/plain": components["schemas"]["MetadataResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4618,14 +4963,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MetadataResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4646,7 +4998,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -4679,8 +5033,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4753,8 +5107,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description No Content */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -4791,7 +5145,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
                 };
             };
         };
@@ -4828,8 +5193,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MovieResource"][];
-                        "text/json": components["schemas"]["MovieResource"][];
-                        "text/plain": components["schemas"]["MovieResource"][];
                     };
                 };
             };
@@ -4848,14 +5211,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MovieResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4890,9 +5260,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MovieResource"];
-                        "text/json": components["schemas"]["MovieResource"];
-                        "text/plain": components["schemas"]["MovieResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4913,14 +5288,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MovieResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -4976,7 +5358,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["MovieFolderResource"];
+                    };
                 };
             };
         };
@@ -5005,14 +5389,21 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["MovieEditorResource"];
                     "application/json": components["schemas"]["MovieEditorResource"];
-                    "text/json": components["schemas"]["MovieEditorResource"];
                 };
             };
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["MovieResource"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5030,9 +5421,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["MovieEditorResource"];
                     "application/json": components["schemas"]["MovieEditorResource"];
-                    "text/json": components["schemas"]["MovieEditorResource"];
                 };
             };
             responses: {
@@ -5041,7 +5430,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -5228,6 +5619,13 @@ export type paths = {
                         "application/json": components["schemas"]["MovieFileResource"][];
                     };
                 };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         put?: never;
@@ -5263,9 +5661,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["MovieFileResource"];
-                        "text/json": components["schemas"]["MovieFileResource"];
-                        "text/plain": components["schemas"]["MovieFileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5284,16 +5687,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["MovieFileResource"];
-                        "text/json": components["schemas"]["MovieFileResource"];
-                        "text/plain": components["schemas"]["MovieFileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5311,6 +5719,13 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5349,7 +5764,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["MovieFileResource"][];
+                    };
                 };
             };
         };
@@ -5369,6 +5786,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5408,7 +5834,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["MovieFileResource"][];
+                    };
                 };
             };
         };
@@ -5462,14 +5890,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["NotificationResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5504,9 +5939,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["NotificationResource"];
-                        "text/json": components["schemas"]["NotificationResource"];
-                        "text/plain": components["schemas"]["NotificationResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5527,14 +5967,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["NotificationResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5555,7 +6002,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -5588,8 +6037,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Bad Request */
+                400: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5662,8 +6111,8 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description No Content */
+                204: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -5700,7 +6149,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProviderTestAllResult"][];
+                    };
                 };
             };
         };
@@ -5735,8 +6195,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ParseResource"];
-                        "text/json": components["schemas"]["ParseResource"];
-                        "text/plain": components["schemas"]["ParseResource"];
                     };
                 };
             };
@@ -5772,8 +6230,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityDefinitionResource"][];
-                        "text/json": components["schemas"]["QualityDefinitionResource"][];
-                        "text/plain": components["schemas"]["QualityDefinitionResource"][];
                     };
                 };
             };
@@ -5811,9 +6267,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityDefinitionResource"];
-                        "text/json": components["schemas"]["QualityDefinitionResource"];
-                        "text/plain": components["schemas"]["QualityDefinitionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5828,22 +6289,25 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["QualityDefinitionResource"];
                     "application/json": components["schemas"]["QualityDefinitionResource"];
-                    "text/json": components["schemas"]["QualityDefinitionResource"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["QualityDefinitionResource"];
-                        "text/json": components["schemas"]["QualityDefinitionResource"];
-                        "text/plain": components["schemas"]["QualityDefinitionResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -5877,8 +6341,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityDefinitionLimitsResource"];
-                        "text/json": components["schemas"]["QualityDefinitionLimitsResource"];
-                        "text/plain": components["schemas"]["QualityDefinitionLimitsResource"];
                     };
                 };
             };
@@ -5908,9 +6370,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["QualityDefinitionResource"][];
                     "application/json": components["schemas"]["QualityDefinitionResource"][];
-                    "text/json": components["schemas"]["QualityDefinitionResource"][];
                 };
             };
             responses: {
@@ -5919,7 +6379,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["QualityDefinitionResource"][];
+                    };
                 };
             };
         };
@@ -5953,8 +6415,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityProfileResource"][];
-                        "text/json": components["schemas"]["QualityProfileResource"][];
-                        "text/plain": components["schemas"]["QualityProfileResource"][];
                     };
                 };
             };
@@ -5973,16 +6433,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["QualityProfileResource"];
-                        "text/json": components["schemas"]["QualityProfileResource"];
-                        "text/plain": components["schemas"]["QualityProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6017,9 +6482,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityProfileResource"];
-                        "text/json": components["schemas"]["QualityProfileResource"];
-                        "text/plain": components["schemas"]["QualityProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6038,16 +6508,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["QualityProfileResource"];
-                        "text/json": components["schemas"]["QualityProfileResource"];
-                        "text/plain": components["schemas"]["QualityProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6100,8 +6575,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QualityProfileResource"];
-                        "text/json": components["schemas"]["QualityProfileResource"];
-                        "text/plain": components["schemas"]["QualityProfileResource"];
                     };
                 };
             };
@@ -6194,6 +6667,13 @@ export type paths = {
                     };
                     content?: never;
                 };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         options?: never;
@@ -6225,9 +6705,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["QueueBulkResource"];
                     "application/json": components["schemas"]["QueueBulkResource"];
-                    "text/json": components["schemas"]["QueueBulkResource"];
                 };
             };
             responses: {
@@ -6236,7 +6714,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": unknown;
+                    };
                 };
             };
         };
@@ -6271,8 +6751,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QueueResource"][];
-                        "text/json": components["schemas"]["QueueResource"][];
-                        "text/plain": components["schemas"]["QueueResource"][];
                     };
                 };
             };
@@ -6307,6 +6785,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -6347,6 +6834,15 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
                     content?: never;
                 };
             };
@@ -6380,8 +6876,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["QueueStatusResource"];
-                        "text/json": components["schemas"]["QueueStatusResource"];
-                        "text/plain": components["schemas"]["QueueStatusResource"];
                     };
                 };
             };
@@ -6421,6 +6915,13 @@ export type paths = {
                         "application/json": components["schemas"]["ReleaseResource"][];
                     };
                 };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
             };
         };
         put?: never;
@@ -6439,6 +6940,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReleaseResource"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -6481,9 +6991,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ReleaseResource"][];
-                        "text/json": components["schemas"]["ReleaseResource"][];
-                        "text/plain": components["schemas"]["ReleaseResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6516,8 +7031,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ReleaseProfileResource"][];
-                        "text/json": components["schemas"]["ReleaseProfileResource"][];
-                        "text/plain": components["schemas"]["ReleaseProfileResource"][];
                     };
                 };
             };
@@ -6532,22 +7045,25 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["ReleaseProfileResource"];
                     "application/json": components["schemas"]["ReleaseProfileResource"];
-                    "text/json": components["schemas"]["ReleaseProfileResource"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/plain": components["schemas"]["ReleaseProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6582,9 +7098,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/plain": components["schemas"]["ReleaseProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6599,22 +7120,25 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["ReleaseProfileResource"];
                     "application/json": components["schemas"]["ReleaseProfileResource"];
-                    "text/json": components["schemas"]["ReleaseProfileResource"];
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/json": components["schemas"]["ReleaseProfileResource"];
-                        "text/plain": components["schemas"]["ReleaseProfileResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6667,8 +7191,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RemotePathMappingResource"][];
-                        "text/json": components["schemas"]["RemotePathMappingResource"][];
-                        "text/plain": components["schemas"]["RemotePathMappingResource"][];
                     };
                 };
             };
@@ -6687,16 +7209,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/plain": components["schemas"]["RemotePathMappingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6731,9 +7258,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/plain": components["schemas"]["RemotePathMappingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6748,9 +7280,7 @@ export type paths = {
             };
             requestBody?: {
                 content: {
-                    "application/*+json": components["schemas"]["RemotePathMappingResource"];
                     "application/json": components["schemas"]["RemotePathMappingResource"];
-                    "text/json": components["schemas"]["RemotePathMappingResource"];
                 };
             };
             responses: {
@@ -6761,9 +7291,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/json": components["schemas"]["RemotePathMappingResource"];
-                        "text/plain": components["schemas"]["RemotePathMappingResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6818,9 +7353,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RenameMovieResource"][];
-                        "text/json": components["schemas"]["RenameMovieResource"][];
-                        "text/plain": components["schemas"]["RenameMovieResource"][];
                     };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6855,8 +7395,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RootFolderResource"][];
-                        "text/json": components["schemas"]["RootFolderResource"][];
-                        "text/plain": components["schemas"]["RootFolderResource"][];
                     };
                 };
             };
@@ -6875,16 +7413,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["RootFolderResource"];
-                        "text/json": components["schemas"]["RootFolderResource"];
-                        "text/plain": components["schemas"]["RootFolderResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6919,9 +7462,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["RootFolderResource"];
-                        "text/json": components["schemas"]["RootFolderResource"];
-                        "text/plain": components["schemas"]["RootFolderResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -6975,8 +7523,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["BackupResource"][];
-                        "text/json": components["schemas"]["BackupResource"][];
-                        "text/plain": components["schemas"]["BackupResource"][];
                     };
                 };
             };
@@ -7015,6 +7561,15 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
+                    content: {
+                        "application/json": unknown;
+                    };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
                     content?: never;
                 };
             };
@@ -7046,6 +7601,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BackupRestoreResource"];
+                    };
+                };
+                /** @description Not Found */
+                404: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7082,7 +7646,18 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["BackupRestoreResource"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["BackupRestoreErrorResource"];
+                    };
                 };
             };
         };
@@ -7115,7 +7690,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["SystemRestartResource"];
+                    };
                 };
             };
         };
@@ -7146,7 +7723,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "text/plain": string;
+                    };
                 };
             };
         };
@@ -7179,7 +7758,11 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": {
+                            [key: string]: string[];
+                        };
+                    };
                 };
             };
         };
@@ -7214,7 +7797,9 @@ export type paths = {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": components["schemas"]["SystemShutdownResource"];
+                    };
                 };
             };
         };
@@ -7247,8 +7832,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["SystemResource"];
-                        "text/json": components["schemas"]["SystemResource"];
-                        "text/plain": components["schemas"]["SystemResource"];
                     };
                 };
             };
@@ -7284,8 +7867,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TaskResource"][];
-                        "text/json": components["schemas"]["TaskResource"][];
-                        "text/plain": components["schemas"]["TaskResource"][];
                     };
                 };
             };
@@ -7323,9 +7904,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TaskResource"];
-                        "text/json": components["schemas"]["TaskResource"];
-                        "text/plain": components["schemas"]["TaskResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -7360,8 +7946,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TagResource"][];
-                        "text/json": components["schemas"]["TagResource"][];
-                        "text/plain": components["schemas"]["TagResource"][];
                     };
                 };
             };
@@ -7380,16 +7964,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Created */
+                201: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["TagResource"];
-                        "text/json": components["schemas"]["TagResource"];
-                        "text/plain": components["schemas"]["TagResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -7424,9 +8013,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TagResource"];
-                        "text/json": components["schemas"]["TagResource"];
-                        "text/plain": components["schemas"]["TagResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -7445,16 +8039,21 @@ export type paths = {
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Accepted */
+                202: {
                     headers: {
                         [name: string]: unknown;
                     };
                     content: {
                         "application/json": components["schemas"]["TagResource"];
-                        "text/json": components["schemas"]["TagResource"];
-                        "text/plain": components["schemas"]["TagResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -7507,8 +8106,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TagDetailsResource"][];
-                        "text/json": components["schemas"]["TagDetailsResource"][];
-                        "text/plain": components["schemas"]["TagDetailsResource"][];
                     };
                 };
             };
@@ -7546,9 +8143,14 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["TagDetailsResource"];
-                        "text/json": components["schemas"]["TagDetailsResource"];
-                        "text/plain": components["schemas"]["TagDetailsResource"];
                     };
+                };
+                /** @description Not Found */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
                 };
             };
         };
@@ -7583,8 +8185,6 @@ export type paths = {
                     };
                     content: {
                         "application/json": components["schemas"]["UpdateResource"][];
-                        "text/json": components["schemas"]["UpdateResource"][];
-                        "text/plain": components["schemas"]["UpdateResource"][];
                     };
                 };
             };
@@ -7736,6 +8336,39 @@ export type paths = {
             };
             requestBody?: never;
             responses: {
+                /** @description No Content */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/loggedout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
                 /** @description OK */
                 200: {
                     headers: {
@@ -7792,14 +8425,57 @@ export type paths = {
                 content: {
                     "multipart/form-data": {
                         password?: string;
-                        rememberMe?: string;
+                        rememberMe?: boolean;
                         username?: string;
                     };
                 };
             };
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Found */
+                302: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/login/sso": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    rememberMe?: boolean;
+                    returnUrl?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Found */
+                302: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7807,6 +8483,8 @@ export type paths = {
                 };
             };
         };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -7829,8 +8507,8 @@ export type paths = {
             };
             requestBody?: never;
             responses: {
-                /** @description OK */
-                200: {
+                /** @description Found */
+                302: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7840,6 +8518,56 @@ export type paths = {
         };
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/logout/backchannel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: {
+                content: {
+                    "application/x-www-form-urlencoded": {
+                        logout_token?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -7871,6 +8599,15 @@ export type paths = {
                         "application/json": components["schemas"]["PingResource"];
                     };
                 };
+                /** @description Internal Server Error */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PingResource"];
+                    };
+                };
             };
         };
         put?: never;
@@ -7888,6 +8625,15 @@ export type paths = {
             responses: {
                 /** @description OK */
                 200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PingResource"];
+                    };
+                };
+                /** @description Internal Server Error */
+                500: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -7913,6 +8659,15 @@ export type components = {
             monitor?: components["schemas"]["MonitorTypes"];
             searchForMovie?: boolean;
         };
+        AlternativeTitle: {
+            cleanTitle?: string | null;
+            /** Format: int32 */
+            id?: number;
+            /** Format: int32 */
+            movieMetadataId?: number;
+            sourceType?: components["schemas"]["SourceType"];
+            title?: string | null;
+        };
         AlternativeTitleResource: {
             cleanTitle?: string | null;
             /** Format: int32 */
@@ -7929,9 +8684,9 @@ export type components = {
         /** @enum {string} */
         ApplyTags: "add" | "remove" | "replace";
         /** @enum {string} */
-        AuthenticationRequiredType: "enabled" | "disabledForLocalAddresses";
+        AuthenticationRequiredType: "enabled" | "disabledForLocalAddresses" | "disabledForLocalhost";
         /** @enum {string} */
-        AuthenticationType: "none" | "basic" | "forms" | "external";
+        AuthenticationType: "none" | "basic" | "forms" | "external" | "oidc";
         AutoTaggingResource: {
             /** Format: int32 */
             id?: number;
@@ -7960,6 +8715,12 @@ export type components = {
             /** Format: date-time */
             time?: string;
             type?: components["schemas"]["BackupType"];
+        };
+        BackupRestoreErrorResource: {
+            error?: string | null;
+        };
+        BackupRestoreResource: {
+            restartRequired?: boolean;
         };
         /** @enum {string} */
         BackupType: "scheduled" | "manual" | "update";
@@ -8262,6 +9023,31 @@ export type components = {
         /** @enum {string} */
         FileDateType: "none" | "cinemas" | "release";
         /** @enum {string} */
+        FileSystemEntityType: "parent" | "drive" | "folder" | "file";
+        FileSystemMediaFileResource: {
+            name?: string | null;
+            path?: string | null;
+            relativePath?: string | null;
+        };
+        FileSystemModel: {
+            extension?: string | null;
+            /** Format: date-time */
+            lastModified?: string | null;
+            name?: string | null;
+            path?: string | null;
+            /** Format: int64 */
+            size?: number;
+            type?: components["schemas"]["FileSystemEntityType"];
+        };
+        FileSystemResult: {
+            directories?: components["schemas"]["FileSystemModel"][] | null;
+            files?: components["schemas"]["FileSystemModel"][] | null;
+            parent?: string | null;
+        };
+        FileSystemTypeResource: {
+            type?: components["schemas"]["FileSystemEntityType"];
+        };
+        /** @enum {string} */
         HealthCheckResult: "ok" | "notice" | "warning" | "error";
         HealthResource: {
             /** Format: int32 */
@@ -8304,6 +9090,7 @@ export type components = {
             totalRecords?: number;
         };
         HostConfigResource: {
+            allowedHosts?: string | null;
             analyticsEnabled?: boolean;
             apiKey?: string | null;
             applicationUrl?: string | null;
@@ -8326,6 +9113,12 @@ export type components = {
             logLevel?: string | null;
             /** Format: int32 */
             logSizeLimit?: number;
+            oidcAuthority?: string | null;
+            oidcClientId?: string | null;
+            oidcClientSecret?: string | null;
+            oidcProviderName?: string | null;
+            oidcScopes?: string | null;
+            oidcUserIdentifier?: string | null;
             password?: string | null;
             passwordConfirmation?: string | null;
             /** Format: int32 */
@@ -8341,9 +9134,11 @@ export type components = {
             proxyUsername?: string | null;
             sslCertPassword?: string | null;
             sslCertPath?: string | null;
+            sslKeyPath?: string | null;
             /** Format: int32 */
             sslPort?: number;
             trustCgnatIpAddresses?: boolean;
+            trustedNetworks?: string | null;
             updateAutomatically?: boolean;
             updateMechanism?: components["schemas"]["UpdateMechanism"];
             updateScriptPath?: string | null;
@@ -8397,6 +9192,47 @@ export type components = {
             sortKey?: string | null;
             /** Format: int32 */
             totalRecords?: number;
+        };
+        ImportListMoviesResource: {
+            certification?: string | null;
+            collection?: components["schemas"]["MovieCollection"];
+            /** Format: date-time */
+            digitalRelease?: string | null;
+            folder?: string | null;
+            genres?: string[] | null;
+            /** Format: int32 */
+            id?: number;
+            images?: components["schemas"]["MediaCover"][] | null;
+            imdbId?: string | null;
+            /** Format: date-time */
+            inCinemas?: string | null;
+            isExcluded?: boolean;
+            isExisting?: boolean;
+            isPopular?: boolean;
+            isRecommendation?: boolean;
+            isTrending?: boolean;
+            lists?: number[] | null;
+            originalLanguage?: components["schemas"]["Language"];
+            overview?: string | null;
+            /** Format: date-time */
+            physicalRelease?: string | null;
+            /** Format: float */
+            popularity?: number;
+            ratings?: components["schemas"]["Ratings"];
+            remotePoster?: string | null;
+            /** Format: int32 */
+            runtime?: number;
+            sortTitle?: string | null;
+            status?: components["schemas"]["MovieStatusType"];
+            studio?: string | null;
+            title?: string | null;
+            /** Format: int32 */
+            tmdbId?: number;
+            website?: string | null;
+            wikidataId?: string | null;
+            /** Format: int32 */
+            year?: number;
+            youTubeTrailerId?: string | null;
         };
         ImportListResource: {
             configContract?: string | null;
@@ -8582,21 +9418,46 @@ export type components = {
         };
         /** @enum {string} */
         MediaCoverTypes: "unknown" | "poster" | "banner" | "fanart" | "screenshot" | "headshot" | "clearlogo";
-        MediaInfoResource: {
+        MediaInfoAudioStreamResource: {
             /** Format: int64 */
-            audioBitrate?: number;
+            bitrate?: number;
+            channelPositions?: string | null;
             /** Format: double */
+            channels?: number;
+            codec?: string | null;
+            language?: string | null;
+            profile?: string | null;
+            title?: string | null;
+        };
+        MediaInfoResource: {
+            /**
+             * Format: int64
+             * @deprecated
+             */
+            audioBitrate?: number;
+            /**
+             * Format: double
+             * @deprecated
+             */
             audioChannels?: number;
+            /** @deprecated */
             audioCodec?: string | null;
+            /** @deprecated */
             audioLanguages?: string | null;
-            /** Format: int32 */
+            /**
+             * Format: int32
+             * @deprecated
+             */
             audioStreamCount?: number;
+            audioStreams?: components["schemas"]["MediaInfoAudioStreamResource"][] | null;
             /** Format: int32 */
             id?: number;
             resolution?: string | null;
             runTime?: string | null;
             scanType?: string | null;
+            /** @deprecated */
             subtitles?: string | null;
+            subtitleStreams?: components["schemas"]["MediaInfoSubtitleStreamResource"][] | null;
             /** Format: int32 */
             videoBitDepth?: number;
             /** Format: int64 */
@@ -8606,6 +9467,13 @@ export type components = {
             videoDynamicRangeType?: string | null;
             /** Format: double */
             videoFps?: number;
+        };
+        MediaInfoSubtitleStreamResource: {
+            forced?: boolean | null;
+            format?: string | null;
+            hearingImpaired?: boolean | null;
+            language?: string | null;
+            title?: string | null;
         };
         MediaManagementConfigResource: {
             autoRenameFolders?: boolean;
@@ -8657,6 +9525,29 @@ export type components = {
         Modifier: "none" | "regional" | "screener" | "rawhd" | "brdisk" | "remux";
         /** @enum {string} */
         MonitorTypes: "movieOnly" | "movieAndCollection" | "none";
+        MovieCollection: {
+            /** Format: date-time */
+            added?: string;
+            cleanTitle?: string | null;
+            /** Format: int32 */
+            id?: number;
+            images?: components["schemas"]["MediaCover"][] | null;
+            /** Format: date-time */
+            lastInfoSync?: string | null;
+            minimumAvailability?: components["schemas"]["MovieStatusType"];
+            monitored?: boolean;
+            movies?: components["schemas"]["MovieMetadata"][] | null;
+            overview?: string | null;
+            /** Format: int32 */
+            qualityProfileId?: number;
+            rootFolderPath?: string | null;
+            searchOnAdd?: boolean;
+            sortTitle?: string | null;
+            tags?: number[] | null;
+            title?: string | null;
+            /** Format: int32 */
+            tmdbId?: number;
+        };
         MovieCollectionResource: {
             title?: string | null;
             /** Format: int32 */
@@ -8710,8 +9601,58 @@ export type components = {
             /** Format: int64 */
             size?: number;
         };
+        MovieFolderResource: {
+            folder?: string | null;
+        };
         /** @enum {string} */
         MovieHistoryEventType: "unknown" | "grabbed" | "downloadFolderImported" | "downloadFailed" | "movieFileDeleted" | "movieFolderImported" | "movieFileRenamed" | "downloadIgnored";
+        MovieMetadata: {
+            alternativeTitles?: components["schemas"]["AlternativeTitle"][] | null;
+            certification?: string | null;
+            cleanOriginalTitle?: string | null;
+            cleanTitle?: string | null;
+            collectionTitle?: string | null;
+            /** Format: int32 */
+            collectionTmdbId?: number;
+            /** Format: date-time */
+            digitalRelease?: string | null;
+            genres?: string[] | null;
+            /** Format: int32 */
+            id?: number;
+            images?: components["schemas"]["MediaCover"][] | null;
+            imdbId?: string | null;
+            /** Format: date-time */
+            inCinemas?: string | null;
+            readonly isRecentMovie?: boolean;
+            keywords?: string[] | null;
+            /** Format: date-time */
+            lastInfoSync?: string | null;
+            originalLanguage?: components["schemas"]["Language"];
+            originalTitle?: string | null;
+            overview?: string | null;
+            /** Format: date-time */
+            physicalRelease?: string | null;
+            /** Format: float */
+            popularity?: number;
+            ratings?: components["schemas"]["Ratings"];
+            recommendations?: number[] | null;
+            /** Format: int32 */
+            runtime?: number;
+            /** Format: int32 */
+            secondaryYear?: number | null;
+            sortTitle?: string | null;
+            status?: components["schemas"]["MovieStatusType"];
+            studio?: string | null;
+            title?: string | null;
+            /** Format: int32 */
+            tmdbId?: number;
+            translations?: components["schemas"]["MovieTranslation"][] | null;
+            website?: string | null;
+            wikidataId?: string | null;
+            /** Format: int32 */
+            year?: number;
+            youTubeTrailerId?: string | null;
+        };
         MovieResource: {
             /** Format: date-time */
             added?: string;
@@ -8775,6 +9716,7 @@ export type components = {
             /** Format: int32 */
             tmdbId?: number;
             website?: string | null;
+            wikidataId?: string | null;
             /** Format: int32 */
             year?: number;
             youTubeTrailerId?: string | null;
@@ -8795,12 +9737,23 @@ export type components = {
         MovieStatisticsResource: {
             /** Format: int32 */
             movieFileCount?: number;
+            movieFileQualities?: components["schemas"]["Quality"][] | null;
             releaseGroups?: string[] | null;
             /** Format: int64 */
             sizeOnDisk?: number;
         };
         /** @enum {string} */
         MovieStatusType: "tba" | "announced" | "inCinemas" | "released" | "deleted";
+        MovieTranslation: {
+            cleanTitle?: string | null;
+            /** Format: int32 */
+            id?: number;
+            language?: components["schemas"]["Language"];
+            /** Format: int32 */
+            movieMetadataId?: number;
+            overview?: string | null;
+            title?: string | null;
+        };
         NamingConfigResource: {
             colonReplacementFormat?: components["schemas"]["ColonReplacementFormat"];
             /** Format: int32 */
@@ -8809,6 +9762,10 @@ export type components = {
             renameMovies?: boolean;
             replaceIllegalCharacters?: boolean;
             standardMovieFormat?: string | null;
+        };
+        NamingExampleResource: {
+            movieExample?: string | null;
+            movieFolderExample?: string | null;
         };
         NotificationResource: {
             configContract?: string | null;
@@ -8885,6 +9842,16 @@ export type components = {
         };
         /** @enum {string} */
         PrivacyLevel: "normal" | "password" | "apiKey" | "userName";
+        ProblemDetails: {
+            detail?: string | null;
+            instance?: string | null;
+            /** Format: int32 */
+            status?: number | null;
+            title?: string | null;
+            type?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
         ProfileFormatItemResource: {
             /** Format: int32 */
             format?: number;
@@ -8902,6 +9869,12 @@ export type components = {
         };
         /** @enum {string} */
         ProviderMessageType: "info" | "warning" | "error";
+        ProviderTestAllResult: {
+            /** Format: int32 */
+            id?: number;
+            readonly isValid?: boolean;
+            validationFailures?: components["schemas"]["ValidationFailure"][] | null;
+        };
         /** @enum {string} */
         ProxyType: "http" | "socks4" | "socks5";
         Quality: {
@@ -9052,6 +10025,12 @@ export type components = {
         RatingType: "user" | "critic";
         /** @enum {string} */
         RejectionType: "permanent" | "temporary";
+        ReleaseHistoryResource: {
+            /** Format: date-time */
+            failed?: string | null;
+            /** Format: date-time */
+            grabbed?: string | null;
+        };
         ReleaseProfileResource: {
             enabled?: boolean;
             /** Format: int32 */
@@ -9082,6 +10061,7 @@ export type components = {
             downloadUrl?: string | null;
             edition?: string | null;
             guid?: string | null;
+            history?: components["schemas"]["ReleaseHistoryResource"];
             /** Format: int32 */
             id?: number;
             /** Format: int32 */
@@ -9173,6 +10153,8 @@ export type components = {
             value?: number;
         };
         /** @enum {string} */
+        Severity: "error" | "warning" | "info";
+        /** @enum {string} */
         SortDirection: "default" | "ascending" | "descending";
         /** @enum {string} */
         SourceType: "tmdb" | "mappings" | "user" | "indexer";
@@ -9187,6 +10169,7 @@ export type components = {
             databaseVersion?: string | null;
             instanceName?: string | null;
             isAdmin?: boolean;
+            isContainerized?: boolean;
             isDebug?: boolean;
             isDocker?: boolean;
             isLinux?: boolean;
@@ -9211,6 +10194,12 @@ export type components = {
             startupPath?: string | null;
             urlBase?: string | null;
             version?: string | null;
+        };
+        SystemRestartResource: {
+            restarting?: boolean;
+        };
+        SystemShutdownResource: {
+            shuttingDown?: boolean;
         };
         TagDetailsResource: {
             autoTagIds?: number[] | null;
@@ -9301,6 +10290,19 @@ export type components = {
             releaseDate?: string;
             url?: string | null;
             version?: string | null;
+        };
+        ValidationFailure: {
+            attemptedValue?: unknown;
+            customState?: unknown;
+            errorCode?: string | null;
+            errorMessage?: string | null;
+            /** @deprecated */
+            formattedMessageArguments?: unknown[] | null;
+            formattedMessagePlaceholderValues?: {
+                [key: string]: unknown;
+            } | null;
+            propertyName?: string | null;
+            severity?: components["schemas"]["Severity"];
         };
     };
     responses: never;

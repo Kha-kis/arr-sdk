@@ -1,3 +1,4 @@
+import { lookupQueueItem } from '../../protocol/queue.js'
 import type { ClientMethods } from '../../core/resource.js'
 import type { PaginationOptions, PaginatedResponse } from '../../core/types.js'
 import type { Queue, QueueStatus } from '../types.js'
@@ -36,8 +37,9 @@ export class QueueResource {
     return this.client.get('/api/v3/queue', options)
   }
 
-  async getById(id: number): Promise<Queue> {
-    return this.client.get(`/api/v3/queue/${id}`)
+  /** Fetch the full details list once. This lookup alone cannot authorize a queue mutation. */
+  async getById(queueId: number): Promise<Queue> {
+    return lookupQueueItem(queueId, () => this.getDetails())
   }
 
   async *getAll(options?: Omit<GetQueueOptions, 'page'>): AsyncGenerator<Queue, void, undefined> {

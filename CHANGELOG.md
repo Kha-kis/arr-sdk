@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-30
+
+### Added
+
+- Added an opt-in `SonarrV5Client` for the native v5 API, including grouped queues, wanted items, history, lookups, manual import previews, settings and search commands.
+- Added `arr-sdk/protocol` for constructing provider-relative paths and flat commands, checking search acknowledgments and retaining every episode in a queue row.
+- Added Sonarr v3 series history and manual import file IDs, Radarr v3 movie history filters, and Radarr 7 movie and host fields. Existing clients use the same API versions as before.
+- Added an optional `strictTransport` policy to legacy clients. Native Sonarr v5 always uses it to reject ambiguous base URLs, refuse redirects and prevent automatic Fetch resubmissions on HTTP 421.
+
+### Fixed
+
+- Fixed `queue.getById()` on Sonarr and Radarr. The lookup reads one full queue details response and requires one matching ID. It no longer sends a GET to the deletion route.
+
+### Changed
+
+- Radarr's host authentication unions now include `oidc` and `disabledForLocalhost`. Consumers that handle every member explicitly should add cases for these values.
+- Generate the Sonarr 4 v3 and Sonarr 5 v5 types separately. Publishing builds and tests the checked-in schemas. Use `npm run generate:compat` to regenerate the three pinned provider contracts.
+
 ## [0.7.1] - 2026-05-26
 
 ### Fixed

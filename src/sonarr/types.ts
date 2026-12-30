@@ -23,8 +23,17 @@ export type EpisodeHistoryEventType = components['schemas']['EpisodeHistoryEvent
 export type RenameEpisode = components['schemas']['RenameEpisodeResource']
 
 // Quality
-export type QualityProfile = components['schemas']['QualityProfileResource']
-export type QualityProfileQualityItem = components['schemas']['QualityProfileQualityItemResource']
+// Sonarr 5 exposes per-item size limits through its v3 compatibility API.
+// These optional fields also apply to nested quality groups.
+export type QualityProfile = Omit<components['schemas']['QualityProfileResource'], 'items'> & {
+  items?: QualityProfileQualityItem[] | null
+}
+export type QualityProfileQualityItem = Omit<components['schemas']['QualityProfileQualityItemResource'], 'items'> & {
+  items?: QualityProfileQualityItem[] | null
+  minSize?: number | null
+  maxSize?: number | null
+  preferredSize?: number | null
+}
 export type QualityDefinition = components['schemas']['QualityDefinitionResource']
 export type QualityDefinitionLimits = components['schemas']['QualityDefinitionLimitsResource']
 export type Quality = components['schemas']['Quality']

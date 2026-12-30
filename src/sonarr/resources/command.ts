@@ -14,6 +14,7 @@ export interface SonarrManualImportFile {
   indexerFlags?: number
   seriesId?: number
   episodeIds?: number[]
+  episodeFileId?: number
   seasonNumber?: number
   releaseType?: ReleaseType
 }

@@ -16,7 +16,44 @@ import { buildQueryParams, joinPath } from './utils.js'
 
 const DEFAULT_TIMEOUT = 30000
 
+type RequestOptions = {
+  params?: Record<string, unknown>
+  body?: unknown
+}
+
+// Internal extension points must not collide with existing BaseClient subclasses.
+export const requestWithStatus = Symbol('requestWithStatus')
+const strictTransport = Symbol('strictTransport')
+
+function fetchOptions(
+  guarded: boolean,
+  method: string,
+  headers: Record<string, string>,
+  timeout: number,
+  body?: RequestConfig['body']
+): RequestInit {
+  const options: RequestInit & { duplex?: 'half' } = {
+    method, headers, body, signal: AbortSignal.timeout(timeout)
+  }
+  if (!guarded) return options
+
+  options.redirect = 'error'
+  if (method !== 'GET' && method !== 'HEAD') {
+    // Fetch can repeat a request on HTTP 421 even with redirect: 'error'.
+    // A stream has no replay source, including for an empty DELETE or POST.
+    const encoded = new Response(body ?? '')
+    options.body = encoded.body
+    options.duplex = 'half'
+    if (body instanceof FormData) {
+      const contentType = encoded.headers.get('Content-Type')
+      if (contentType) headers['Content-Type'] = contentType
+    }
+  }
+  return options
+}
+
 export abstract class BaseClient implements ClientMethods {
+  private readonly [strictTransport]: boolean
   protected readonly config: Required<Pick<ClientConfig, 'baseUrl' | 'apiKey' | 'timeout'>> &
     Omit<ClientConfig, 'baseUrl' | 'apiKey' | 'timeout'>
 
@@ -28,21 +65,44 @@ export abstract class BaseClient implements ClientMethods {
       throw new Error('apiKey is required')
     }
 
+    const { baseUrl } = config
+    this[strictTransport] = config.strictTransport === true
+    if (this[strictTransport]) {
+      // A query or fragment would absorb the route appended to the base URL.
+      let parsed: URL
+      try {
+        parsed = new URL(baseUrl)
+      } catch {
+        throw new TypeError('Invalid provider base URL')
+      }
+      if (typeof baseUrl !== 'string' || !/^https?:\/\/[^/]/i.test(baseUrl) ||
+          parsed.username || parsed.password || /[\s?#\\]/.test(baseUrl)) {
+        throw new TypeError('Use an HTTP(S) base URL without credentials, query or fragment')
+      }
+    }
+
     this.config = {
       timeout: DEFAULT_TIMEOUT,
       ...config,
-      baseUrl: config.baseUrl.endsWith('/') ? config.baseUrl.slice(0, -1) : config.baseUrl
+      baseUrl: baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl
     }
   }
 
   protected async request<T>(
     method: string,
     path: string,
-    options?: {
-      params?: Record<string, unknown>
-      body?: unknown
-    }
+    options?: RequestOptions
   ): Promise<T> {
+    const response = await this[requestWithStatus]<T>(method, path, options)
+    return response.data
+  }
+
+  // Preserve the status and decoded body of this exact request together.
+  protected async [requestWithStatus]<T>(
+    method: string,
+    path: string,
+    options?: RequestOptions
+  ): Promise<{ status: number; data: T }> {
     const url = new URL(joinPath(this.config.baseUrl, path))
 
     if (options?.params) {
@@ -71,12 +131,9 @@ export abstract class BaseClient implements ClientMethods {
     let response: Response
 
     try {
-      response = await fetch(url, {
-        method,
-        headers,
-        body: requestConfig.body,
-        signal: AbortSignal.timeout(this.config.timeout)
-      })
+      response = await fetch(url, fetchOptions(
+        this[strictTransport], method, headers, this.config.timeout, requestConfig.body
+      ))
     } catch (error) {
       if (error instanceof Error) {
         if (error.name === 'TimeoutError' || error.name === 'AbortError') {
@@ -100,15 +157,15 @@ export abstract class BaseClient implements ClientMethods {
     }
 
     if (response.status === 204 || response.headers.get('content-length') === '0') {
-      return undefined as T
+      return { status: response.status, data: undefined as T }
     }
 
     const contentType = response.headers.get('content-type')
     if (contentType?.includes('application/json')) {
-      return response.json() as Promise<T>
+      return { status: response.status, data: await response.json() as T }
     }
 
-    return undefined as T
+    return { status: response.status, data: undefined as T }
   }
 
   private async parseError(response: Response): Promise<ArrError> {
@@ -220,12 +277,9 @@ export abstract class BaseClient implements ClientMethods {
     let response: Response
 
     try {
-      response = await fetch(url, {
-        method: 'POST',
-        headers,
-        body: requestConfig.body,
-        signal: AbortSignal.timeout(this.config.timeout)
-      })
+      response = await fetch(url, fetchOptions(
+        this[strictTransport], 'POST', headers, this.config.timeout, requestConfig.body
+      ))
     } catch (error) {
       if (error instanceof Error) {
         if (error.name === 'TimeoutError' || error.name === 'AbortError') {
@@ -299,11 +353,9 @@ export abstract class BaseClient implements ClientMethods {
     let response: Response
 
     try {
-      response = await fetch(url, {
-        method: 'GET',
-        headers,
-        signal: AbortSignal.timeout(this.config.timeout)
-      })
+      response = await fetch(url, fetchOptions(
+        this[strictTransport], 'GET', headers, this.config.timeout
+      ))
     } catch (error) {
       if (error instanceof Error) {
         if (error.name === 'TimeoutError' || error.name === 'AbortError') {

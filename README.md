@@ -17,9 +17,45 @@ Unified TypeScript SDK for Sonarr, Radarr, Lidarr, Readarr, and Prowlarr APIs.
 npm install arr-sdk
 ```
 
+## Choose the provider API
+
+Choose the client for the API you intend to use. The SDK does not switch versions after a failed request.
+
+| Application | Import | API |
+| --- | --- | --- |
+| Sonarr 4 | `SonarrClient` from `arr-sdk/sonarr` | v3 |
+| Sonarr 5 | `SonarrV5Client` from `arr-sdk/sonarr/v5` | v5 |
+| Radarr 6 or 7 | `RadarrClient` from `arr-sdk/radarr` | v3 |
+
+Existing `SonarrClient` users stay on v3, including installations using Sonarr 5's compatibility endpoints. Native v5 has different queue IDs, shapes and options. See [Provider contracts](docs/provider-contracts.md) for the supported operations, source revisions and migration checks.
+
+### Read the Sonarr 5 queue
+
+```typescript
+import { SonarrV5Client } from 'arr-sdk/sonarr/v5'
+import { readSonarrQueueEpisodes } from 'arr-sdk/protocol'
+
+const sonarr = new SonarrV5Client({
+  baseUrl: 'http://localhost:8989',
+  apiKey: 'your-api-key'
+})
+
+const rows = await sonarr.queue.getAllArray({
+  includeSubresources: ['series', 'episodes']
+})
+
+for (const row of rows) {
+  const match = readSonarrQueueEpisodes('v5', row)
+  if (match.kind === 'unknown') continue
+  console.log(match.queueId, match.episodes.map(episode => episode.id))
+}
+```
+
+A v5 queue row may cover episodes across seasons. Keep all of them together. A matching row alone never authorizes a deletion.
+
 ## Quick Start
 
-### Sonarr
+### Sonarr (API v3)
 
 ```typescript
 import { SonarrClient } from 'arr-sdk/sonarr'
@@ -240,7 +276,7 @@ await client.queue.get({ quality: [1] })
 
 ## Available Resources
 
-### Sonarr
+### Sonarr (API v3)
 
 - `series` - Series management
 - `episode` - Episode management
