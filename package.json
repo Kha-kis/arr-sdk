@@ -1,6 +1,6 @@
 {
   "name": "arr-sdk",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "description": "Unified TypeScript SDK for Sonarr, Radarr, Lidarr, Readarr, and Prowlarr",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -91,10 +91,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/khak1s/arr-sdk.git"
+    "url": "git+https://github.com/Kha-kis/arr-sdk.git"
   },
   "bugs": {
-    "url": "https://github.com/khak1s/arr-sdk/issues"
+    "url": "https://github.com/Kha-kis/arr-sdk/issues"
   },
-  "homepage": "https://github.com/khak1s/arr-sdk#readme"
+  "homepage": "https://github.com/Kha-kis/arr-sdk#readme"
 }

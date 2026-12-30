@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-30
+
 ### Added
 
 - Added an opt-in `SonarrV5Client` for the native v5 API, including grouped queues, wanted items, history, lookups, manual import previews, settings and search commands.
