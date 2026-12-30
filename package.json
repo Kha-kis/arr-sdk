@@ -12,10 +12,20 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
+    "./protocol": {
+      "types": "./dist/protocol/index.d.ts",
+      "import": "./dist/protocol/index.js",
+      "require": "./dist/protocol/index.cjs"
+    },
     "./sonarr": {
       "types": "./dist/sonarr/index.d.ts",
       "import": "./dist/sonarr/index.js",
       "require": "./dist/sonarr/index.cjs"
+    },
+    "./sonarr/v5": {
+      "types": "./dist/sonarr/v5/index.d.ts",
+      "import": "./dist/sonarr/v5/index.js",
+      "require": "./dist/sonarr/v5/index.cjs"
     },
     "./radarr": {
       "types": "./dist/radarr/index.d.ts",
@@ -39,10 +49,12 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "docs/provider-contracts.md"
   ],
   "scripts": {
     "generate": "tsx scripts/generate-types.ts",
+    "generate:compat": "tsx scripts/generate-types.ts --compat",
     "build": "tsup",
     "dev": "tsup --watch",
     "test": "vitest",
@@ -50,7 +62,7 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "test:types": "tsc -p tests/types/tsconfig.json",
-    "prepublishOnly": "npm run generate && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run test:types && npm run test:run && npm run build"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.0.0",

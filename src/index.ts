@@ -1,5 +1,5 @@
 // Main exports
-export { SonarrClient } from './sonarr/index.js'
+export { SonarrClient, SonarrV5Client } from './sonarr/index.js'
 export { RadarrClient } from './radarr/index.js'
 export { ProwlarrClient } from './prowlarr/index.js'
 export { LidarrClient } from './lidarr/index.js'

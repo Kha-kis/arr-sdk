@@ -38,7 +38,7 @@ export interface GetHistoryOptions extends PaginationOptions {
   downloadId?: string
   movieIds?: number[]
   languages?: number[]
-  quality?: number
+  quality?: number | number[]
 }
 
 function normalize(options: GetHistoryOptions | undefined) {
@@ -62,8 +62,9 @@ export class HistoryResource {
     return this.client.paginateAll<History>('/api/v3/history', normalize(options))
   }
 
-  async getMovie(movieId: number, options?: { includeMovie?: boolean }): Promise<History[]> {
-    return this.client.get('/api/v3/history/movie', { movieId, ...options })
+  async getMovie(movieId: number, options?: { includeMovie?: boolean; eventType?: EventTypeInput }): Promise<History[]> {
+    const { eventType, ...rest } = options ?? {}
+    return this.client.get('/api/v3/history/movie', { ...rest, movieId, eventType: encodeEventType(eventType) })
   }
 
   async getSince(date: Date | string, options?: { eventType?: EventTypeInput; includeMovie?: boolean }): Promise<History[]> {

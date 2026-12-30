@@ -4,6 +4,7 @@ import type { Movie, MovieEditor } from '../types.js'
 export interface GetMovieOptions {
   tmdbId?: number
   excludeLocalCovers?: boolean
+  languageId?: number
   [key: string]: unknown
 }
 

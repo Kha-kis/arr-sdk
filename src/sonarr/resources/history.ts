@@ -20,10 +20,10 @@ const EPISODE_HISTORY_EVENT_TYPE_VALUES = {
 export type EventTypeInput = EpisodeHistoryEventType | number
 export type EventTypeFilter = EventTypeInput | EventTypeInput[]
 
-function encodeEventType(value: EventTypeInput): number
-function encodeEventType(value: EventTypeFilter): number | number[]
-function encodeEventType(value: EventTypeFilter | undefined): number | number[] | undefined
-function encodeEventType(value: EventTypeFilter | undefined): number | number[] | undefined {
+export function encodeEventType(value: EventTypeInput): number
+export function encodeEventType(value: EventTypeFilter): number | number[]
+export function encodeEventType(value: EventTypeFilter | undefined): number | number[] | undefined
+export function encodeEventType(value: EventTypeFilter | undefined): number | number[] | undefined {
   if (value === undefined) return undefined
   if (Array.isArray(value)) {
     return value.map((v) => (typeof v === 'number' ? v : EPISODE_HISTORY_EVENT_TYPE_VALUES[v]))
@@ -39,7 +39,7 @@ export interface GetHistoryOptions extends PaginationOptions {
   downloadId?: string
   seriesIds?: number[]
   languages?: number[]
-  quality?: number
+  quality?: number | number[]
 }
 
 function normalize(options: GetHistoryOptions | undefined) {
@@ -63,8 +63,14 @@ export class HistoryResource {
     return this.client.paginateAll<History>('/api/v3/history', normalize(options))
   }
 
-  async getSeries(seriesId: number, options?: { seasonNumber?: number; includeEpisode?: boolean; includeSeries?: boolean }): Promise<History[]> {
-    return this.client.get('/api/v3/history/series', { seriesId, ...options })
+  async getSeries(seriesId: number, options?: {
+    seasonNumber?: number
+    eventType?: EventTypeInput
+    includeEpisode?: boolean
+    includeSeries?: boolean
+  }): Promise<History[]> {
+    const { eventType, ...rest } = options ?? {}
+    return this.client.get('/api/v3/history/series', { ...rest, seriesId, eventType: encodeEventType(eventType) })
   }
 
   async getSince(date: Date | string, options?: { eventType?: EventTypeInput; includeEpisode?: boolean; includeSeries?: boolean }): Promise<History[]> {

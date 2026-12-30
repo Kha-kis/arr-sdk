@@ -1,4 +1,5 @@
 export { RadarrClient } from './client.js'
+export type { components, paths } from './generated-types.js'
 export type { ClientConfig } from '../core/index.js'
 
 // Re-export types

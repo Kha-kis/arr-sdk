@@ -39,6 +39,9 @@ jobs:
         # `Record<MovieHistoryEventType, number>` and tsc will reject.
         run: npm run typecheck
 
+      - name: Check public client signatures
+        run: npm run test:types
+
       - name: Run tests
         run: npm run test:run
 
@@ -55,7 +58,8 @@ jobs:
             echo "Automated regeneration from \`npm run generate\`."
             echo
             echo "Upstream specs tracked:"
-            echo "- Sonarr V3 — \`src/Sonarr.Api.V3/openapi.json\`"
+            echo "- Sonarr 4 API v3 (pinned) — \`src/Sonarr.Api.V3/openapi.json\`"
+            echo "- Sonarr 5 API v5 — \`src/Sonarr.Api.V5/openapi.json\`"
             echo "- Radarr V3 — \`src/Radarr.Api.V3/openapi.json\`"
             echo "- Lidarr V1 — \`src/Lidarr.Api.V1/openapi.json\`"
             echo "- Readarr V1 — \`src/Readarr.Api.V1/openapi.json\`"
@@ -66,6 +70,10 @@ jobs:
             echo '```'
             echo
             echo "**Before merging, manually verify**:"
+            echo "- [ ] For changes to Sonarr or Radarr, pin the corresponding source"
+            echo "      commit and SHA-256 in scripts/generate-types.ts before merge."
+            echo "      On the committed PR, run npm run generate:compat and confirm"
+            echo "      git diff --exit-code -- src/sonarr src/radarr passes."
             echo "- [ ] No enum members were renamed in a way that breaks the numeric"
             echo "      maps in \`src/*/resources/history.ts\` (tsc would catch this"
             echo "      in CI, but a sanity check is cheap)."

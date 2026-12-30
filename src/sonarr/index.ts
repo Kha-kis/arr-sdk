@@ -1,4 +1,5 @@
 export { SonarrClient } from './client.js'
+export { SonarrV5Client } from './v5/client.js'
 export type { ClientConfig } from '../core/index.js'
 
 // Re-export types
