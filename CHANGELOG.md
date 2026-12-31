@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-31
+
+### Added
+
+- Added read-only queue target helpers for Sonarr v3 and v5 and Radarr v3. They distinguish pending releases from tracked downloads and withhold incomplete associations.
+- Added `radarrV3.movieById` for a validated local movie lookup through a caller's own transport.
+
 ## [0.8.1] - 2026-12-30
 
 ### Fixed
