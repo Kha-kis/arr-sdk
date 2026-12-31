@@ -28,6 +28,24 @@ For existing clients, set `strictTransport: true` to use the same transport poli
 
 ## Queue and search outcomes
 
+### Checking for a search already in the queue
+
+[Sonarr](https://github.com/Sonarr/Sonarr/blob/0d6c347c6b8d42f114365a760ea84976a4cdd187/src/NzbDrone.Core/Download/Pending/PendingReleaseService.cs#L447-L519) and [Radarr](https://github.com/Radarr/Radarr/blob/20851c9cdf742c91a2d2d44a025ff0bf5d86273b/src/NzbDrone.Core/Download/Pending/PendingReleaseService.cs#L331-L351) include pending releases in their queue. Those entries can have a queue ID and a complete media association before they have a download ID.
+
+Use `readSonarrQueueTarget('v3', row)`, `readSonarrQueueTarget('v5', row)` or `readRadarrQueueTarget(row)` from `arr-sdk/protocol` for a read-only overlap check. Request the nested episode or movie details from the table above. On paged queue requests set `includeUnknownSeriesItems: true` for Sonarr or `includeUnknownMovieItems: true` for Radarr so unassociated items stay visible. Both providers filter out fallback releases. An unexpected fallback row or a pending row with a media error yields `unknown`.
+
+| Result | What the caller can establish |
+| --- | --- |
+| `matched` | A recognized tracked status, a download ID and the associated movie or episodes. |
+| `pending` | The same media membership with a queue ID and reason of `delay` or `downloadClientUnavailable`. This result has no download ID. |
+| `unknown` | The row cannot establish membership. An overlap check must stop if any required row is unknown. |
+
+Check **all** members of a grouped release and count both tracked and pending matches as possible duplicates. Check page completeness, consistent IDs across rows and freshness separately. These functions do not authorize a search, grab or removal. Use the existing stricter download identity checks for actions on a tracked item.
+
+For a fresh lookup by Radarr's local movie ID, `radarrV3.movieById(17)` produces `/api/v3/movie/17`. Verify that the response still identifies the movie you selected. The list filter `radarrV3.movies({ tmdbId: 17 })` uses a different identifier.
+
+### Tracked downloads and search acknowledgments
+
 `queue.getById(id)` reads the entire tracked and pending queue through `queue/details` once, then looks for one exact ID. Sonarr and Radarr reserve the item route for DELETE. A missing, malformed or ambiguous result raises an error. For repeated lookups, fetch one list and index it locally. Keep separate completeness and identity checks for cleanup.
 
 Sonarr [groups episodes by download](https://github.com/Sonarr/Sonarr/blob/0d6c347c6b8d42f114365a760ea84976a4cdd187/src/NzbDrone.Core/Queue/QueueService.cs). Use `readSonarrQueueEpisodes('v3', row)`, `readSonarrQueueEpisodes('v5', row)` or `readRadarrQueueMovie(row)` from `arr-sdk/protocol` with the associations above. If the result is `unknown`, leave the item alone. A match describes one row. Check instance, current download identity, other affected rows and user intent before any action.

@@ -72,6 +72,7 @@ export const sonarrV5 = {
 
 export const radarrV3 = {
   ...routes('/api/v3'),
+  movieById: (movieId: number) => '/api/v3/movie/' + id(movieId),
   movies: (options?: Query<Radarr, '/api/v3/movie'>) => withQuery('/api/v3/movie', options),
   movieHistory: (movieId: number) => withQuery('/api/v3/history/movie', { movieId: id(movieId) }),
   queue: (options?: Query<Radarr, '/api/v3/queue'>) => withQuery('/api/v3/queue', options),
